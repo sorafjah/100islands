@@ -3,7 +3,7 @@
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG2.woff2) format("woff2");unicode-range:U+4E,U+300C,U+300D,U+4E00,U+4E0A,U+4E2D,U+4EBA,U+5165,U+51FA,U+5206,U+524D,U+52D5,U+5408,U+5834,U+5927,U+6642,U+6700,U+672C,U+6B63,U+6C17,U+751F,U+753B,U+76EE,U+884C,U+898B,U+9593,U+FF01,U+FF08,U+FF09}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG3.woff2) format("woff2");unicode-range:U+30E2,U+4E0B,U+4F5C,U+4F7F,U+54C1,U+5730,U+5916,U+5C0F,U+5F8C,U+624B,U+6570,U+6587,U+7269,U+7279,U+7406,U+81EA,U+8868,U+89A7,U+90E8,U+958B,U+9AD8,U+FF1A,U+FF1F}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG4.woff2) format("woff2");unicode-range:U+7C,U+3080,U+4EE5,U+5148,U+521D,U+5225,U+56DE,U+5909,U+5B9F,U+5BB6,U+5E83,U+6210,U+6240,U+697D,U+6C34,U+756A,U+8FD1,U+9078,U+9577,U+96FB}
-@font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG5.woff2) format("woff2");unicode-range:U+3E,U+500B,U+50CF,U+5186,U+540C,U+5FC3,U+6765,U+6B21,U+6D77,U+7740,U+7D50,U+9762,U+98DF}
+@font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG5.woff2) format("woff2");unicode-range:U+3E,U+500B,U+50CF,U+5186,U+540C,U+5FC3,U+6728,U+6765,U+6B21,U+6D77,U+7740,U+7D50,U+9762,U+98DF}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG6.woff2) format("woff2");unicode-range:U+26,U+5F,U+4ED5,U+5207,U+5411,U+5FC5,U+6307,U+89E3,U+8CEA,U+8ECA}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG7.woff2) format("woff2");unicode-range:U+4F55,U+5CF6,U+679C,U+6C7A,U+7A2E,U+7A7A,U+8272,U+91CD,U+97F3,U+984C}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG8.woff2) format("woff2");unicode-range:U+2B,U+D7,U+5149,U+578B,U+57FA,U+5F62,U+6D41,U+76F4,U+7BA1,U+7D44,U+7DDA,U+82B1,U+98A8}
@@ -16,7 +16,7 @@
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG15.woff2) format("woff2");unicode-range:U+4E38,U+5EFA,U+795D,U+7D19}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG16.woff2) format("woff2");unicode-range:U+5074,U+5CA9,U+666F,U+66F2,U+6A21,U+796D,U+7AEF,U+8377}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG17.woff2) format("woff2");unicode-range:U+3D,U+5E,U+53F3,U+5DE6,U+6CE2,U+821E}
-@font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG18.woff2) format("woff2");unicode-range:U+4EF2,U+5EAD,U+8349,U+9996}
+@font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG18.woff2) format("woff2");unicode-range:U+4EF2,U+5EAD,U+767E,U+8349,U+9996}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG19.woff2) format("woff2");unicode-range:U+5B9D,U+6563,U+8AB2}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG20.woff2) format("woff2");unicode-range:U+5B87,U+96A0}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG21.woff2) format("woff2");unicode-range:U+9B5A}
@@ -39,12 +39,13 @@
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG38.woff2) format("woff2");unicode-range:U+20}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG39.woff2) format("woff2");unicode-range:U+20}
 @font-face{font-family:UDG;font-weight:700;font-display:block;src:url(UDG40.woff2) format("woff2");unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+D7}
-@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela0.woff2) format("woff2");unicode-range:U+20,U+3044,U+3046,U+3048,U+304A,U+304C,U+304D,U+304E,U+3053,U+3057,U+305C,U+305E,U+305F,U+3061,U+3063,U+3064,U+3066,U+3067,U+3068,U+3069,U+306A,U+306D,U+306E,U+306F,U+3072,U+3076,U+3078,U+307E,U+307F,U+3081,U+3082,U+308B,U+308D,U+3093}
+@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela0.woff2) format("woff2");unicode-range:U+20,U+3044,U+3046,U+3048,U+304A,U+304C,U+304D,U+304E,U+3053,U+3057,U+305C,U+305E,U+305F,U+3061,U+3063,U+3064,U+3066,U+3067,U+3068,U+3069,U+306A,U+306D,U+306E,U+306F,U+3072,U+3076,U+3078,U+307E,U+307F,U+3081,U+3082,U+308B,U+308D,U+3093,U+30CE}
 @font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela1.woff2) format("woff2");unicode-range:U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39}
 @font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela2.woff2) format("woff2");unicode-range:U+FF01}
 @font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela3.woff2) format("woff2");unicode-range:U+5CF6}
-@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela4.woff2) format("woff2");unicode-range:U+20}
+@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela4.woff2) format("woff2");unicode-range:U+767E}
 @font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela5.woff2) format("woff2");unicode-range:U+20}
 @font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela6.woff2) format("woff2");unicode-range:U+20}
 @font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela7.woff2) format("woff2");unicode-range:U+20}
-@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela8.woff2) format("woff2");unicode-range:U+20,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39}
+@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela8.woff2) format("woff2");unicode-range:U+20}
+@font-face{font-family:Dela;font-weight:400;font-display:block;src:url(Dela9.woff2) format("woff2");unicode-range:U+20,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39}
