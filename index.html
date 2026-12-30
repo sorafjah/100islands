@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>100の島</title>
+<meta name="description" content="10秒ほどの小さなあそびが100こ。クリアするたびに、島がにぎやかになっていくゲーム。スマホでもタブレットでも遊べます。">
+<meta property="og:title" content="100の島">
+<meta property="og:description" content="10秒ほどの小さなあそびが100こ。クリアするたびに、島がにぎやかになっていくゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sorafjah.github.io/100islands/">
+<meta property="og:image" content="https://sorafjah.github.io/100islands/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5cc2ed">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="lib/three.module.min.js">
+</head>
+<body>
+<canvas id="cv" aria-label="100の島"></canvas>
+<div id="island" class="layer">
+  <div id="count" aria-live="polite"><b id="num">0</b><span>/100</span></div>
+  <h1 id="logo"><span>100</span><i>の</i><span><ruby>島<rt>しま</rt></ruby></span></h1>
+  <div id="toast"></div>
+  <div id="big" aria-live="polite"></div>
+  <button id="next"><canvas id="sil" width="160" height="160"></canvas><span id="nextT">はじめる</span></button>
+</div>
+<div id="play" class="layer" hidden>
+  <button id="back" class="ic" aria-label="島にもどる"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+  <p id="title"></p>
+  <div id="pips"></div>
+  <div id="note"></div>
+  <div id="choices"></div>
+</div>
+<div id="tools">
+  <button id="list" class="ic" aria-label="あそびの一覧"><svg viewBox="0 0 24 24"><g class="f"><rect x="4" y="4" width="4.4" height="4.4" rx="1.2"/><rect x="9.8" y="4" width="4.4" height="4.4" rx="1.2"/><rect x="15.6" y="4" width="4.4" height="4.4" rx="1.2"/><rect x="4" y="9.8" width="4.4" height="4.4" rx="1.2"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.2"/><rect x="15.6" y="9.8" width="4.4" height="4.4" rx="1.2"/><rect x="4" y="15.6" width="4.4" height="4.4" rx="1.2"/><rect x="9.8" y="15.6" width="4.4" height="4.4" rx="1.2"/><rect x="15.6" y="15.6" width="4.4" height="4.4" rx="1.2"/></g></svg></button>
+  <button id="snd" class="ic" aria-label="音"><svg viewBox="0 0 24 24"><path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15 9.2c1.5 1.6 1.5 4 0 5.6M17.6 6.8c2.9 2.9 2.9 7.5 0 10.4"/><path class="off" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+</div>
+<div id="book" class="layer" hidden role="dialog" aria-label="あそびの一覧">
+  <div class="card"><div class="hd"><b><span id="bn">0</span><small>/100</small></b><button id="close" class="ic" aria-label="とじる"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="grid"></div>
+  <div class="ft"><button id="reset"><ruby>最初<rt>さいしょ</rt></ruby>から</button><span id="sure" hidden><span>ぜんぶ <ruby>消<rt>け</rt></ruby>す？</span><button id="yes">はい</button><button id="no">いいえ</button></span></div></div>
+</div>
+<div id="hand" hidden><svg viewBox="0 0 64 72"><path d="M22 34V10a6 6 0 0 1 12 0v18l13 3.2c5 1.2 8 4.8 7.4 10L53 54c-1 8.5-6.5 13.5-14.5 13.5H33c-5 0-8.8-2-11.8-6L8.8 45.5c-4-5.5 2.7-11.5 7.7-7.3z" fill="#fff" stroke="#1d3557" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<div id="wipe"></div>
+<noscript>JavaScriptを オンに してください。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
