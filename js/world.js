@@ -19,15 +19,29 @@ const MK = { sand: M.sandcastle, goal: M.goalSet, drum: M.drumSet, melon: M.melo
 export const make = id => (MK[id] || M[id])();
 export const scaleAt = t => 1 + .5 * (1 - (1 - Math.min(10, t) / 10) ** 1.6);
 
-// 島の上の置き場所を、重ならないように決める（いつも同じ結果になる）
+const FIXED = [[0, -.8, 1.25], [-5.2, -2.2, 1.6], [5, -4.6, 1.3], [5.3, 1.1, 1.1], [-4.4, 2.4, 1.5], [2.7, 3.7, 1.15], [-1.8, 5, 1.15]], CAND = [];
+for (let i = 0; i < 1500; i++) { const a = i * 2.39996, r = Math.sqrt((i + .5) / 1500) * 9.6; CAND.push([Math.cos(a) * r, Math.sin(a) * r, r]); }
+export const ROAD = 4; // 車が来たら、道が建物にかからない広さまで島を広げる
+const spot = (s, lim, busy, Rad) => {
+  let best = null, bs = 1e9, q = 1.35; const want = lerp(6.5, -7, clamp((s.h - .4) / 3)), free = []; // free = [点, そこまでのゆとり]
+  for (const c of CAND) { const [x, z, h] = c; if (h + s.r * .6 > lim * (c[3] ??= Rad(Math.atan2(z, x)))) continue; let m = 9; for (const b of busy) { const u = (b[0] - x) ** 2 + (b[1] - z) ** 2, v = (b[2] + s.r) ** 2; if (u < m * v) m = u / v; } free.push([c, Math.sqrt(m)]); }
+  while (!best && q > .3) { for (const [[x, z, h], m] of free) { if (m < q) continue; const sc = Math.abs(z - want) * .55 + h * .12; if (sc < bs) { bs = sc; best = [x, z]; } } q -= .06; }
+  return best ?? [0, 3];
+};
+// あそびがランダムに出るので、このあと来る物の分も大きい順に場所を取っておいて、いま来た物の場所を決める。
+// rest = これから来る順（先頭が、いま来た物）、n = いまが何こ目か。返り値は [x, z, 必要な広さ]
+export function place(rest, n, spots, Rad) {
+  if (SPEC[rest[0]]?.k !== 'land') return null; const busy = FIXED.concat(Object.entries(spots).map(([i, p]) => [p[0], p[1], SPEC[i].r]));
+  const list = rest.map((id, i) => [id, SPEC[id], Math.floor((n - 1 + i) / 10)]).filter(q => q[1]?.k === 'land').sort((a, b) => b[1].r - a[1].r);
+  for (const [id, s, t] of list) { const k = scaleAt(t + 1), p = spot(s, Math.max(Math.min(.745 * k, .8), .635 * k), busy, Rad); if (id === rest[0]) return [...p, t]; busy.push([p[0], p[1], s.r]); }
+}
+// 番号順に出ていたころの記録のための、前と同じ置き場所
 export function layout(ids, Rad) {
-  const P = {}, busy = [[0, -.8, 1.25], [-5.2, -2.2, 1.6], [5, -4.6, 1.3], [5.3, 1.1, 1.1], [-4.4, 2.4, 1.5], [2.7, 3.7, 1.15], [-1.8, 5, 1.15]], cand = [];
-  for (let i = 0; i < 1500; i++) { const a = i * 2.39996, r = Math.sqrt((i + .5) / 1500) * 9.6; cand.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  const P = {}, busy = FIXED.slice();
   const list = ids.map((id, i) => [id, SPEC[id], Math.floor(i / 10) + 1]).filter(q => q[1]?.k === 'land').sort((a, b) => b[1].r - a[1].r);
   for (const [id, s, tier] of list) {
-    const lim = Math.min(.745 * scaleAt(tier), tier < 6 ? .85 : .635 * scaleAt(tier)); let best = null, bs = 1e9, q = 1.35;
-    while (!best && q > .3) { for (const [x, z] of cand) { if (Math.hypot(x, z) + s.r * .6 > lim * Rad(Math.atan2(z, x))) continue; if (busy.some(b => Math.hypot(b[0] - x, b[1] - z) < (b[2] + s.r) * q)) continue; const want = lerp(6.5, -7, clamp((s.h - .4) / 3)), sc = Math.abs(z - want) * .55 + Math.hypot(x, z) * .12; if (sc < bs) { bs = sc; best = [x, z]; } } q -= .06; }
-    best ??= [0, 3]; P[id] = best; busy.push([best[0], best[1], s.r]);
+    const best = spot(s, Math.min(.745 * scaleAt(tier), tier < 6 ? .85 : .635 * scaleAt(tier)), busy, Rad);
+    P[id] = [...best, tier - 1]; busy.push([best[0], best[1], s.r]);
   }
   return P;
 }

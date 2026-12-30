@@ -15,8 +15,8 @@ const SEA = 16;
 const bakeRocks = g => { g.traverse(m => { m.castShadow = true; }); bake(g); g.children.forEach(m => { m.castShadow = false; }); };
 
 export class Island {
-  constructor(ids) {
-    this.ids = ids; this.spots = W.layout(ids, Rad);
+  constructor(spots) {
+    this.spots = spots; this.defs = {};
     this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(34, 1, 1, 400); this.az = .1; this.azv = 0; this.zoom = 1; this.focus = null; this.fk = 0; this.items = {}; this.count = 0; this.green = 0; this.greenT = 0; this.mood = 0; this.moodT = 0; this.t = 0; this.L = this.LT = 1; this.lanN = 0;
     const s = this.scene; this.u = { uT: { value: 0 }, uG: { value: 0 }, uM: { value: 0 }, uR: { value: 0 } };
     // 空
@@ -88,17 +88,22 @@ export class Island {
     for (let i = 0; i < this.count; i++) { const k = this.lanT ? (this.lanT[i] ? this.t - this.lanT[i] : 0) : this.lt - 1 - i * (4 / Math.max(10, this.count)), a = i * 2.4 + .5 + Math.max(0, k) * .05, r = (11.8 + (i * .618 % 1) * 2.6) * this.L, d = this.ld; d.position.set(Math.cos(a) * r, .2 + Math.max(0, k - .8) ** 1.25 * .55 + Math.sin(this.t * 1.5 + i) * .12, Math.sin(a) * r); d.rotation.set(Math.sin(this.t + i) * .1, a, 0); d.scale.setScalar(clamp(k) * 1.5 * clamp(this.mood * 3) * (this.lanN && i >= this.lanN ? 0 : 1)); d.updateMatrix(); this.lan.setMatrixAt(i, d.matrix); } this.lan.instanceMatrix.needsUpdate = true;
   }
   grass() { const d = new T.Object3D(), e = this.green * .8 - .035; this.gr.forEach((g, i) => { const s = clamp((e - g.d) * 16) * g.s; d.position.set(g.x, g.y - .03, g.z); d.rotation.y = g.r; d.scale.setScalar(s); d.updateMatrix(); this.blades.setMatrixAt(i, d.matrix); if (i % 2) d.scale.setScalar(0); d.updateMatrix(); this.heads.setMatrixAt(i, d.matrix); }); this.blades.instanceMatrix.needsUpdate = this.heads.instanceMatrix.needsUpdate = true; }
-  tier() { let t = Math.floor(this.count / 10); for (const id in this.items) t = Math.max(t, Math.floor(this.ids.indexOf(id) / 10)); return t; }
+  // 置いた物に必要な島の広さ
+  need(id) { return W.SPEC[id]?.k === 'road' ? W.ROAD : this.spots[id]?.[2] ?? 0; }
+  tier() { let t = Math.floor(this.count / 10); for (const id in this.items) t = Math.max(t, this.need(id)); return t; }
+  // これから来る順（先頭が、いま来た物）から、置き場所を決める
+  reserve(rest, n) { const p = W.place(rest, n, this.spots, Rad); if (p) this.spots[rest[0]] = p; }
+  static oldSpots(ids) { return W.layout(ids, Rad); }
   setCount(n, now) {
-    this.LT = W.scaleAt(this.tier.call({ ...this, count: n })); this.roadT = this.ids.slice(60, 70).some(id => this.items[id]) ? 1 : 0; if (now) { this.u.uR.value = this.roadT; if (this.L !== this.LT) this.setL(this.LT); }
+    this.LT = W.scaleAt(this.tier.call({ count: n, items: this.items, need: id => this.need(id) })); this.roadT = Object.keys(this.items).some(id => W.SPEC[id]?.k === 'road') ? 1 : 0; if (now) { this.u.uR.value = this.roadT; if (this.L !== this.LT) this.setL(this.LT); }
     this.count = n; this.greenT = n ? .34 + .66 * Math.min(1, n / 10) : .2; this.treeT = n ? .4 + .6 * Math.pow(n / 100, .42) : 0; this.sprout.visible = !n; this.tree.visible = !!n;
     if (now) { this.green = this.greenT; this.tree.scale.setScalar(this.treeT || .01); this.fruit.count = n; this.grass(); }
     else { const a = this.tree.scale.x, z = n === 1 ? 0 : a; if (n === 1) this.tree.scale.setScalar(.01); wait(this, .9).then(() => { this.fruit.count = n; sfx.rise(); tween(this, .8, k => this.tree.scale.setScalar(Math.max(.01, lerp(z, this.treeT, k))), ease.back); }); }
   }
   addItem(id, drop) {
-    if (this.items[id]) return this.items[id]; const d = ITEMS[id] ??= W.build(id, this, roam, ground, Rad), g = new T.Group(), it = { id, d, g, t: rnd(9), k: [], jump: 0 }; this.world.add(g); setLod(1); d.build(g, it, this); setLod(0); this.items[id] = it; d.tick(g, it, 0, this); if (drop) { it.g.visible = false; if (it.inTree) it.o.scale.setScalar(.001); } return it;
+    if (this.items[id]) return this.items[id]; const d = ITEMS[id] || (this.defs[id] ??= W.build(id, this, roam, ground, Rad)), g = new T.Group(), it = { id, d, g, t: rnd(9), k: [], jump: 0 }; this.world.add(g); setLod(1); d.build(g, it, this); setLod(0); this.items[id] = it; d.tick(g, it, 0, this); if (drop) { it.g.visible = false; if (it.inTree) it.o.scale.setScalar(.001); } return it;
   }
-  clear() { Object.values(this.items).forEach(i => { this.world.remove(i.g); if (i.inTree) this.tree.remove(i.o); }); this.items = {}; this.setCount(0, true); }
+  clear() { Object.values(this.items).forEach(i => { this.world.remove(i.g); if (i.inTree) this.tree.remove(i.o); }); this.items = {}; this.defs = {}; this.setCount(0, true); }
   // 木や建物にかくれない向きをさがす
   viewOf(id, f) {
     const sp = W.SPEC[id]; if (!sp || ['sky', 'shoot', 'top', 'air'].includes(sp.k)) return .05; const ob = [[0, -.8, 1.9, 7.5], [-5.2, -2.2, 1.5, 3], [HILL[0], HILL[1], 1, 7], [5.3, 1.1, 1.1, 2.4]]; for (const i in this.items) { const p = this.spots[i], q = W.SPEC[i]; if (p && i !== id) ob.push([p[0], p[1], q.r * .8, q.h * q.s + ground(p[0], p[1]) - .6]); }
@@ -106,7 +111,7 @@ export class Island {
   }
   // ごほうびが島にやってくる場面
   async arrive(id, n, land) {
-    const t = W.scaleAt(Math.max(Math.floor((n - 1) / 10), Math.floor(this.ids.indexOf(id) / 10))); if (t > this.L + .001) { this.LT = t; this.setL(t); }
+    const t = W.scaleAt(Math.max(Math.floor((n - 1) / 10), this.need(id))); if (t > this.L + .001) { this.LT = t; this.setL(t); }
     const it = this.addItem(id, true), f = it.d.focus(it); this.focus = f; this.az = this.viewOf(id, f); const az0 = this.az; this.azv = 0; it.d.tick(it.g, it, 0, this); tween(this, .7, k => this.fk = k); await wait(this, .55); it.g.visible = true; sfx.whoosh();
     if (it.d.show) await it.d.show(it, this); else { await tween(this, .42, k => it.g.position.y = lerp(9, 0, k), ease.in); sfx.drop(); this.bits.burst(f.p.clone().setY(ground(f.p.x, f.p.z) + .3), { n: 26, colors: [0xffffff, 0xffe9b8, 0xb9ec8a], speed: 5, up: 2, size: .26, life: .7, flat: false, g: 5 }); await tween(this, .35, (_, k) => { const s = Math.sin(k * Math.PI) * (1 - k); it.g.scale.set(1 + s * .25, 1 - s * .4, 1 + s * .25); }, ease.lin); it.g.scale.setScalar(1); }
     land?.(); sfx.arrive(); this.bits.burst(f.p.clone().add(V(0, 1.2, 0)), { n: 50, speed: 7, up: 6, size: .3 }); it.jump = 1; this.setCount(n); await wait(this, 1.5); tween(this, .9, k => { this.fk = 1 - k; if (az0) this.az = lerp(az0, .05, k); }).then(() => { this.focus = null; });
@@ -143,7 +148,7 @@ export class Island {
   }
   // 100こ そろった日の、特別なお祝い
   async finale(cb) {
-    const id = this.pid = (this.pid || 0) + 1, ok = () => this.pid === id; this.party = false; this.solemn = true; this.moodT = 1; this.lanT = []; const its = this.ids.map(i => this.items[i]).filter(Boolean), a0 = this.az; this.zoom = 1; cb.start?.(); await wait(this, 2.2); if (!ok()) return;
+    const id = this.pid = (this.pid || 0) + 1, ok = () => this.pid === id; this.party = false; this.solemn = true; this.moodT = 1; this.lanT = []; const its = Object.values(this.items), a0 = this.az; this.zoom = 1; cb.start?.(); await wait(this, 2.2); if (!ok()) return;
     // ひとつずつ、100まで灯していく
     let k = 0; const T0 = 13, up = this.tall ? 14 : 13, w = this.tall ? 6 : 11; tween(this, T0, e => { if (ok()) this.az = a0 + e * TAU; }, ease.io); await tween(this, T0, (_, q) => { if (!ok()) return; const m = Math.min(100, Math.floor(100 * q ** .8)); while (k < m) { const it = its[k]; this.lanT[k] = this.t; k++; if (it) { it.jump = 1; const o = it.k[0] || it.g, p = o.getWorldPosition(V()); this.bits.burst(p.add(V(0, 1, 0)), { n: 5, colors: [0xffe9a0, C.sun, 0xffffff], speed: 3, up: 3, size: .3, life: .9 }); } sfx.tap(k % 9); cb.count?.(k); } }, ease.lin); if (!ok()) return;
     this.az = a0 % TAU; await wait(this, .9); if (!ok()) return; cb.hush?.(); for (let i = 0; i < 3; i++) { this.fw.rise(this.skyAt((i - 1) * 3, up), 0xffe27a, () => { }); } await wait(this, 1.0); if (!ok()) return;
